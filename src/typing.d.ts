@@ -1,0 +1,4 @@
+
+
+declare var config: any;
+
