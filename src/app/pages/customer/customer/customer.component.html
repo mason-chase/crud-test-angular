@@ -1,0 +1,48 @@
+<div class="margin-top">
+  <form [formGroup]="customerForm" (ngSubmit)="onSubmit()">
+    <label for="firstname">First Name:</label>
+    <input id="firstname" formControlName="firstname">
+    <div *ngIf="customerForm.get('firstname').invalid && customerForm.get('firstname').touched">
+      First Name is required
+    </div>
+
+    <label for="lastname">Last Name:</label>
+    <input id="lastname" formControlName="lastname">
+    <div *ngIf="customerForm.get('lastname').invalid && customerForm.get('lastname').touched">
+      Last Name is required
+    </div>
+
+    <label for="dateOfBirth">Date of Birth:</label>
+    <input id="dateOfBirth" formControlName="dateOfBirth" type="date">
+    <div *ngIf="customerForm.get('dateOfBirth').invalid && customerForm.get('dateOfBirth').touched">
+      Date of Birth is required
+    </div>
+
+    <label for="phoneNumber">Phone Number:</label>
+    <input id="phoneNumber" formControlName="phoneNumber">
+    <div *ngIf="customerForm.get('phoneNumber').invalid && customerForm.get('phoneNumber').touched">
+      <div *ngIf="customerForm.get('phoneNumber').errors?.invalidMobileNumber">
+        Invalid mobile number
+      </div>
+    </div>
+
+    <label for="email">Email:</label>
+    <input id="email" formControlName="email">
+    <div *ngIf="customerForm.get('email').invalid && customerForm.get('email').touched">
+      <div *ngIf="customerForm.get('email').errors?.email">
+        Invalid email address
+      </div>
+      <div *ngIf="customerForm.get('email').errors?.emailNotUnique">
+        Email is already in use
+      </div>
+    </div>
+
+    <label for="bankAccountNumber">Bank Account Number:</label>
+    <input id="bankAccountNumber" formControlName="bankAccountNumber">
+    <div *ngIf="customerForm.get('bankAccountNumber').invalid && customerForm.get('bankAccountNumber').touched">
+      Invalid bank account number
+    </div>
+
+    <button type="submit" [disabled]="customerForm.invalid">Submit</button>
+  </form>
+</div>
